@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>yefri y peru · Sudaderas</title>
+<meta name="description" content="Sudaderas pesadas con una flor de mal humor: puff print en la espalda y parche bordado al frente. Drop 01.">
+<meta name="theme-color" content="#ECECE8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23121417'/%3E%3Ccircle cx='22' cy='21' r='5' fill='%23E0553A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<link rel="preload" as="image" href="img/hero-m2-azul.webp">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+  <symbol id="i-bolsa" viewBox="0 0 24 24"><path d="M5 8h14l1 12H4L5 8Zm4 0V7a3 3 0 0 1 6 0v1"/></symbol>
+  <symbol id="i-cubo" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12 4 7.5M12 12v9"/></symbol>
+  <symbol id="i-izq" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+  <symbol id="i-der" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+  <symbol id="i-diag" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+  <symbol id="i-liga" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-6-5.7l-1 1M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 6 5.7l1-1"/></symbol>
+</defs></svg>
+
+<header class="barra marco">
+  <nav class="barra-nav" id="menu" aria-label="Principal">
+    <a href="#modelos">Modelos</a><a href="#coleccion">Colección</a><a href="#textura">Textura</a><a href="#colores">Colores</a><a href="#origen">Origen</a>
+  </nav>
+  <button class="redondo solo-movil" id="abre-menu" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><svg><use href="#i-menu"/></svg></button>
+  <a class="logo" href="#" data-marca></a>
+  <div class="barra-der">
+    <a class="texto-chico no-movil" data-visor target="_blank" rel="noopener">Ver en 3D</a>
+    <a class="redondo no-movil" data-visor target="_blank" rel="noopener" aria-label="Abrir el visor 3D"><svg><use href="#i-cubo"/></svg></a>
+    <button class="redondo" data-abre-lista aria-label="Abrir tu lista"><svg><use href="#i-bolsa"/></svg><b class="cuenta" hidden>0</b></button>
+  </div>
+</header>
+
+<main id="contenido">
+<section class="hero marco" aria-labelledby="titulo-hero">
+  <h1 id="titulo-hero" class="oculto">Sudaderas con una flor de mal humor</h1>
+  <p class="hero-lema">Pensada en Puebla.<br>Flor triste, tela pesada.</p>
+  <div class="pastilla" role="group" aria-label="Modelo" id="hero-modelos"></div>
+  <div class="hero-ctrl">
+    <button class="redondo claro" id="h-ant" aria-label="Color anterior"><svg><use href="#i-izq"/></svg></button>
+    <span class="texto-chico num" id="h-num" aria-live="polite">1 / 4</span>
+    <button class="redondo claro" id="h-sig" aria-label="Color siguiente"><svg><use href="#i-der"/></svg></button>
+  </div>
+
+  <div class="escena">
+    <svg class="arcos" viewBox="0 0 1200 560" aria-hidden="true"><circle cx="600" cy="600" r="560"/><circle cx="600" cy="600" r="455"/></svg>
+    <div class="giro" role="group" aria-label="Sudadera en 3D. Gírala arrastrando o con las flechas del teclado."><i class="suelo" aria-hidden="true"></i><img id="hero-img" src="img/hero-m2-azul.webp" width="1600" height="1094" alt="" draggable="false"></div>
+    <p class="pista-giro" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12c0-2.2 3.6-4 8-4s8 1.8 8 4-3.6 4-8 4m0 0 3-3m-3 3 3 3"/></svg>Arrastra para girar</p>
+  </div>
+
+  <fieldset class="regla" id="hero-tallas"><legend class="oculto">Talla</legend></fieldset>
+  <button class="btn btn-claro voltear" id="h-voltear" hidden><span>Ver el frente</span></button>
+  <span class="sello"><i data-drop></i> · Preventa</span>
+
+  <div class="hero-pie">
+    <p class="texto-chico">Sudadera de corte ancho y tela gruesa. Puff print en la espalda, parche bordado al frente y capucha doble sin cordones.</p>
+    <div class="hero-color"><div class="muestras" id="hero-colores" role="group" aria-label="Color"></div><p class="texto-chico"><span class="gris">Color</span><br><b id="hero-color-nombre"></b></p></div>
+    <div class="hero-cta"><a class="btn btn-claro" data-visor target="_blank" rel="noopener">Más colores</a><button class="btn" id="hero-apartar"><svg><use href="#i-bolsa"/></svg><span></span></button></div>
+  </div>
+</section>
+
+<section class="declaracion marco">
+  <p>Sal a la <img src="img/m1-verde-espalda.webp" alt="" style="--z:2.3;--y:58%" loading="lazy"> calle con una flor<br class="no-movil">
+  <span>de mal humor,</span> <img src="img/d-puff-negro.webp" alt="" loading="lazy"> <span>puff atrás y</span><br class="no-movil">
+  <img src="img/d-bordado.webp" alt="" loading="lazy" style="--y:38%"> <span>bordado al frente, todo el día.</span></p>
+</section>
+
+<section class="marco seccion" id="modelos" aria-labelledby="t-modelos">
+  <div class="titulo centro"><h2 id="t-modelos"><span>RECIÉN</span> LLEGADAS</h2><p>Dos modelos, cada uno en cuatro colores. Esta es la cara de enfrente.</p></div>
+  <div class="carril" id="carril" tabindex="0" aria-label="Sudaderas vistas de frente"></div>
+  <div class="flechas"><button class="redondo claro" id="c-ant" aria-label="Anteriores"><svg><use href="#i-izq"/></svg></button><button class="redondo negro" id="c-sig" aria-label="Siguientes"><svg><use href="#i-der"/></svg></button></div>
+</section>
+
+<section class="marco seccion" id="coleccion" aria-labelledby="t-col">
+  <div class="titulo dos"><h2 id="t-col">EXPLORA LA<br><span>COLECCIÓN</span></h2><p>La misma flor contada de dos formas: una gigante que ocupa toda la espalda, o dos que trepan hacia el hombro.</p></div>
+  <div class="tres">
+    <a class="foto" href="#colores"><img src="img/d-puff-m2.webp" alt="Flor gigante en puff print crema sobre sudadera azul" loading="lazy" width="1000" height="1200">
+      <span class="foto-ficha"><span><b>Flor Rosa</b><small>Una sola flor en relieve, de la capucha al resorte.</small></span><i class="redondo negro"><svg><use href="#i-diag"/></svg></i></span></a>
+    <a class="foto" href="#colores"><img src="img/d-bordado.webp" alt="Parche de flor bordado en el pecho de la sudadera verde" loading="lazy" width="1000" height="1200"></a>
+    <a class="foto" href="#colores"><img src="img/d-puff-negro.webp" alt="Detalle del puff print color miel sobre sudadera negra" loading="lazy" width="900" height="1100"></a>
+  </div>
+  <a class="btn btn-solo" href="#colores">Ver las ocho combinaciones</a>
+</section>
+
+<section class="marco seccion" aria-labelledby="t-diario">
+  <div class="titulo centro"><h2 id="t-diario">HECHA PARA <span>DIARIO,</span><br>TRISTE TODO EL DÍA</h2><p>Pesa, abriga y no sonríe. Acércate a ver cómo está hecha.</p></div>
+  <div class="mosaico">
+    <figure><img src="img/d-capucha.webp" alt="Capucha doble de la sudadera azul" loading="lazy" width="1000" height="900"></figure>
+    <figure><img src="img/d-rosa.webp" alt="Parche bordado con una rosa al centro, junto al bolsillo" loading="lazy" width="1000" height="900"></figure>
+    <div class="panel"><h3>FLOR TRISTE,<br>TELA GRUESA</h3>
+      <svg class="arcos" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="285"/></svg>
+      <img src="img/panel.webp" alt="Sudadera hueso con dos flores azules en la espalda" loading="lazy" width="1600" height="1226">
+      <p>Dos flores en relieve que suben hasta el hombro, con el tallo y la hoja junto al resorte.</p>
+      <a class="btn btn-blanco" data-visor target="_blank" rel="noopener">Gírala en 3D</a></div>
+    <figure class="terracota"><img src="img/d-puno.webp" alt="Puño de canalé" loading="lazy" width="1000" height="900"></figure>
+    <figure><img src="img/d-puff-m1.webp" alt="Flores azules en puff sobre tela color hueso" loading="lazy" width="1000" height="1200"></figure>
+  </div>
+</section>
+
+<section class="marco seccion" id="textura" aria-labelledby="t-tex">
+  <div class="titulo dos"><h2 id="t-tex">TEXTURA QUE<br><span>SE SIENTE</span></h2><p>Nada va impreso plano. La espalda se levanta con puff print y el frente lleva un parche cosido.</p></div>
+  <div class="ficha">
+    <ol class="ficha-lista">
+      <li><h3>Puff print</h3><p>La tinta se infla con calor y deja la línea con volumen, como trazo de aerosol grueso.</p></li>
+      <li><h3>Parche bordado</h3><p>Pieza aparte, acolchada y cosida: cara, pétalos y tallo marcados con costura.</p></li>
+      <li><h3>Corte ancho</h3><p>Hombro caído, bolsillo canguro y resorte de canalé que junta la tela.</p></li>
+    </ol>
+    <div class="ficha-foto"><span class="etq" id="f-nombre">Flores Puff</span><img id="f-img" src="img/m1-azul-espalda.webp" alt="" width="1000" height="760" loading="lazy"></div>
+    <div class="ficha-der">
+      <dl class="datos"><div><dt>Modelos</dt><dd>2</dd></div><div><dt>Colores</dt><dd>4</dd></div><div><dt>Técnicas</dt><dd>2</dd></div></dl>
+      <p class="texto-chico"><span class="gris">Color:</span> <b id="f-color"></b></p>
+      <div class="minis" id="f-minis" role="group" aria-label="Color"></div>
+      <p class="texto-chico gris ficha-nota">¿Quieres otra combinación? En el visor 3D cambias tela, puff y bordado.</p>
+      <button class="btn btn-doble" id="f-apartar"><span>Apartar</span><b></b></button>
+    </div>
+  </div>
+</section>
+
+<section class="marco seccion" id="colores" aria-labelledby="t-lin">
+  <div class="titulo dos linea"><h2 id="t-lin">TODA <span>LA LÍNEA</span></h2><p>Los dos modelos por la espalda, que es donde pasa todo.<br><a data-visor target="_blank" rel="noopener">Abrir el visor 3D</a></p></div>
+  <div class="rejilla" id="rejilla"></div>
+</section>
+
+<section class="marco seccion" aria-label="Resumen"><div class="cinta" id="cinta"></div></section>
+
+<section class="marco seccion" id="origen" aria-labelledby="t-ori">
+  <div class="titulo dos"><h2 id="t-ori">NACE EN<br><span>PUEBLA, MÉXICO</span></h2><p>La flor sale de las bardas de la ciudad: cinco pétalos, ojos cansados y la boca hacia abajo. La pasamos a tela sin limpiarle el mal genio. <span id="credito"></span></p></div>
+  <div class="ficha origen">
+    <div class="muro"><span class="etq">Frente y espalda</span><img src="img/m2-hueso-frente.webp" alt="" loading="lazy" width="1000" height="760"><img src="img/m2-negro-espalda.webp" alt="Flor Rosa en hueso y en negro" loading="lazy" width="1000" height="760"></div>
+    <div class="muro dos-m"><span class="etq">Puño de canalé</span><img src="img/d-puno.webp" alt="" loading="lazy" width="1000" height="900"></div>
+    <div class="ficha-der">
+      <dl class="hechos">
+        <div><dt><b>2</b> <u>Modelos</u></dt><dd>Flores Puff y Flor Rosa comparten corte y tela.</dd></div>
+        <div><dt><b>8</b> <u>Combinaciones</u></dt><dd>Cuatro colores de tela, cada uno con su tinta.</dd></div>
+        <div><dt><b>10 cm</b> <u>De parche</u></dt><dd>Lo que mide la rosa bordada, junto al bolsillo.</dd></div>
+      </dl>
+      <a class="btn btn-doble" href="#modelos"><span>Conoce los modelos</span><b data-drop></b></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie">
+  <div class="marco">
+    <ul class="pie-ventajas">
+      <li><b>Dos modelos, un drop</b><span>Flores Puff y Flor Rosa</span></li>
+      <li><b>Apartas sin pagar</b><span>Armas tu lista y confirmas después</span></li>
+      <li><b>Gírala antes</b><span>Visor 3D con editor de color</span></li>
+      <li><b>Relieve de verdad</b><span>Puff print y parche cosido</span></li>
+    </ul>
+    <div class="pie-cols">
+      <div><a class="logo" href="#" data-marca></a><p>Sudaderas pesadas con una flor de mal humor. Pensadas en Puebla, México.</p><p id="contacto"></p><div class="redes" id="redes"><button class="redondo oscuro" id="compartir" aria-label="Copiar el link de la tienda"><svg><use href="#i-liga"/></svg></button></div></div>
+      <nav aria-label="Tienda"><h3>Tienda</h3><a href="#modelos">Recién llegadas</a><a href="#coleccion">Colección</a><a href="#colores">Toda la línea</a></nav>
+      <nav aria-label="Producto"><h3>Producto</h3><a href="#textura">Textura</a><a data-visor target="_blank" rel="noopener">Visor 3D</a><button data-abre-lista>Tu lista</button></nav>
+      <nav aria-label="Marca"><h3>Marca</h3><a href="#origen">Origen</a><a href="#">Inicio</a></nav>
+      <form id="correo"><h3 class="grande">ENTÉRATE PRIMERO</h3><p>Te avisamos cuando abra la venta. Un correo por drop.</p>
+        <div class="campo"><label class="oculto" for="c-correo">Tu correo</label><input id="c-correo" name="email" type="email" placeholder="Tu correo" autocomplete="email" required><button class="btn" type="submit">Avísenme</button></div><p class="aviso" id="c-aviso" role="status"></p></form>
+    </div>
+    <div class="pie-fin"><p>© <span id="anio"></span> <span data-marca-texto></span>. Las imágenes son renders 3D del diseño; la prenda final puede variar.</p><ul><li>Puff print</li><li>Bordado</li><li>Canalé</li><li>Corte ancho</li></ul></div>
+  </div>
+</footer>
+
+<dialog id="lista" aria-labelledby="t-lista">
+  <div class="lista-cab"><h2 id="t-lista">Tu lista</h2><button class="redondo claro" id="cierra-lista" aria-label="Cerrar"><svg><use href="#i-x"/></svg></button></div>
+  <div class="lista-items" id="lista-items"></div>
+  <div class="lista-pie"><p class="texto-chico gris" id="lista-nota"></p><button class="btn" id="lista-enviar"></button><p class="aviso" id="lista-aviso" role="status"></p></div>
+</dialog>
+
+<script src="config.js"></script>
+<script src="tienda.js"></script>
+<script src="sudadera.js"></script>
+</body>
+</html>
