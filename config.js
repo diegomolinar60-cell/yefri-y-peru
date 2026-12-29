@@ -3,6 +3,8 @@
 window.TIENDA = {
   nombre: 'yefri y peru',
   drop: 'Drop 01',
+  // Palabra gigante detrás de la sudadera, en la portada.
+  titular: 'DROP 1',
 
   // Precio por modelo, por ejemplo 1200. Con null, la tarjeta dice "Preventa".
   precios: { m1: null, m2: null },

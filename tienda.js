@@ -26,6 +26,20 @@ if (T.credito) $('#credito').textContent = `Flor original de ${T.credito}.`;
 if (T.correo) $('#contacto').innerHTML = `<a href="mailto:${esc(T.correo)}">${esc(T.correo)}</a>`; else $('#contacto').remove();
 for (const [n, u] of Object.entries(T.redes)) if (u) $('#redes').insertAdjacentHTML('afterbegin', `<a class="redondo oscuro" href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`);
 
+// ---- Titular de graffiti: cada letra va sobre un arco, con capas que le dan volumen y una sombra detrás ----
+(async () => {
+  const svg = $('#titular'), letra = '"Sedgwick Ave Display","Inter Tight",sans-serif', R = 2600, FONDO = 60, CAPAS = 16, txt = [...T.titular];
+  try { await document.fonts.load(`100px "Sedgwick Ave Display"`, T.titular); } catch {}
+  const x = document.createElement('canvas').getContext('2d'); x.font = `700px ${letra}`;
+  const an = txt.map((c) => x.measureText(c).width * (c === ' ' ? .1 : 1) + (c === ' ' ? 0 : 48)), tot = an.reduce((a, b) => a + b, 0), alto = Math.max(...txt.map((c) => x.measureText(c).actualBoundingBoxAscent)), z = Math.min(2260 / tot, 560 / alto), cy = alto * z + R;
+  let u = -tot * z / 2, i = 0, sombra = '', letras = '';
+  txt.forEach((c, k) => { const w = an[k] * z, t = (u + w / 2) / R; u += w; if (c === ' ') return; const l = esc(c), tr = `translate(${(1200 + R * Math.sin(t)).toFixed(1)} ${(cy - R * Math.cos(t)).toFixed(1)}) rotate(${(t * 180 / Math.PI).toFixed(2)})`;
+    sombra += `<text transform="translate(26 ${FONDO + 46}) ${tr}">${l}</text>`; let capas = ''; for (let q = CAPAS; q; q--) capas += `<text class="${q > CAPAS - 2 ? 'canto fin' : 'canto'}" y="${(q * FONDO / CAPAS).toFixed(1)}">${l}</text>`;
+    letras += `<g transform="${tr}"><g class="letra" style="--i:${i++}">${capas}<text class="cara">${l}</text></g></g>`; });
+  svg.style.fontSize = `${(700 * z).toFixed(1)}px`; svg.innerHTML = `<defs><filter id="t-sombra" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="22"/></filter></defs><g class="sombra" filter="url(#t-sombra)">${sombra}</g>${letras}`;
+  new IntersectionObserver((es) => svg.classList.toggle('quieta', !es.at(-1).isIntersecting)).observe(svg);
+})();
+
 // ---- Tarjetas ----
 const tarjeta = (m, c, cara) => { const otra = cara === 'frente' ? 'espalda' : 'frente', n = `${MODELOS[m].nombre} ${COLORES[c].corto}`;
   return `<article class="tarjeta"><div class="tarjeta-foto"><span class="etq"><i></i>${esc(T.drop)}</span><span class="precio">${precio(m)}</span>
@@ -46,18 +60,16 @@ function foto(img, src, alt) { img.alt = alt; if (img.dataset.meta === src) retu
 // ---- Hero ----
 const H = { m: 'm2', c: 'azul', t: T.tallas.includes('M') ? 'M' : T.tallas[0] };
 const hImg = $('#hero-img'); hImg.dataset.meta = 'img/hero-m2-azul.webp';
-$('#hero-modelos').innerHTML = mods.map((m) => `<button data-m="${m}">${MODELOS[m].nombre}</button>`).join('');
 $('#hero-colores').innerHTML = cols.map((c) => `<button data-c="${c}" style="--a:${COLORES[c].a};--b:${COLORES[c].b}" aria-label="${COLORES[c].nombre}"></button>`).join('');
 $('#hero-tallas').insertAdjacentHTML('beforeend', T.tallas.map((t) => `<label><input type="radio" name="talla" value="${esc(t)}"${t === H.t ? ' checked' : ''}><span>${esc(t)}</span></label>`).join(''));
 function hero() {
-  $$('#hero-modelos button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === H.m)); $$('#hero-colores button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.c === H.c));
+  $$('#hero-colores button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.c === H.c));
   $('#hero-color-nombre').textContent = COLORES[H.c].nombre; $('#h-num').textContent = `${cols.indexOf(H.c) + 1} / ${cols.length}`;
   $('#hero-apartar span').textContent = T.precios[H.m] == null ? 'Apartar la mía' : `Apartar · ${precio(H.m)}`;
   window.heroEstado = { m: H.m, a: COLORES[H.c].a, b: COLORES[H.c].b }; window.hero3d?.vestir(window.heroEstado);
   if (!window.hero3d) foto(hImg, `img/hero-${H.m}-${H.c}.webp`, `Sudadera ${MODELOS[H.m].nombre} en ${COLORES[H.c].nombre.toLowerCase()}, vista por la espalda`);
 }
 const paso = (d) => { H.c = cols[(cols.indexOf(H.c) + d + cols.length) % cols.length]; hero(); };
-$('#hero-modelos').onclick = (e) => { const b = e.target.closest('button'); if (b) { H.m = b.dataset.m; hero(); } };
 $('#hero-colores').onclick = (e) => { const b = e.target.closest('button'); if (b) { H.c = b.dataset.c; hero(); } };
 $('#hero-tallas').onchange = (e) => { H.t = e.target.value; }; $('#h-ant').onclick = () => paso(-1); $('#h-sig').onclick = () => paso(1);
 $('#hero-apartar').onclick = () => agregar(H.m, H.c, H.t); hero();

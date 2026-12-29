@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>yefri y peru · Sudaderas</title>
 <meta name="description" content="Sudaderas pesadas con una flor de mal humor: puff print en la espalda y parche bordado al frente. Drop 01.">
-<meta name="theme-color" content="#ECECE8">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23121417'/%3E%3Ccircle cx='22' cy='21' r='5' fill='%23E0553A'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Sedgwick+Ave+Display&display=swap">
 <link rel="preload" as="image" href="img/hero-m2-azul.webp">
 <link rel="stylesheet" href="estilos.css">
 </head>
@@ -40,10 +40,9 @@
 </header>
 
 <main id="contenido">
-<section class="hero marco" aria-labelledby="titulo-hero">
+<div class="viaje"><section class="hero marco" aria-labelledby="titulo-hero">
   <h1 id="titulo-hero" class="oculto">Sudaderas con una flor de mal humor</h1>
   <p class="hero-lema">Pensada en Puebla.<br>Flor triste, tela pesada.</p>
-  <div class="pastilla" role="group" aria-label="Modelo" id="hero-modelos"></div>
   <div class="hero-ctrl">
     <button class="redondo claro" id="h-ant" aria-label="Color anterior"><svg><use href="#i-izq"/></svg></button>
     <span class="texto-chico num" id="h-num" aria-live="polite">1 / 4</span>
@@ -51,6 +50,7 @@
   </div>
 
   <div class="escena">
+    <p class="palabra" aria-hidden="true"><svg id="titular" viewBox="0 0 2400 780"></svg></p>
     <svg class="arcos" viewBox="0 0 1200 560" aria-hidden="true"><circle cx="600" cy="600" r="560"/><circle cx="600" cy="600" r="455"/></svg>
     <div class="giro" role="group" aria-label="Sudadera en 3D. Gírala arrastrando o con las flechas del teclado."><i class="suelo" aria-hidden="true"></i><img id="hero-img" src="img/hero-m2-azul.webp" width="1600" height="1094" alt="" draggable="false"></div>
     <p class="pista-giro" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12c0-2.2 3.6-4 8-4s8 1.8 8 4-3.6 4-8 4m0 0 3-3m-3 3 3 3"/></svg>Arrastra para girar</p>
@@ -58,14 +58,14 @@
 
   <fieldset class="regla" id="hero-tallas"><legend class="oculto">Talla</legend></fieldset>
   <button class="btn btn-claro voltear" id="h-voltear" hidden><span>Ver el frente</span></button>
-  <span class="sello"><i data-drop></i> · Preventa</span>
+  <span class="sello">Preventa</span>
 
   <div class="hero-pie">
     <p class="texto-chico">Sudadera de corte ancho y tela gruesa. Puff print en la espalda, parche bordado al frente y capucha doble sin cordones.</p>
     <div class="hero-color"><div class="muestras" id="hero-colores" role="group" aria-label="Color"></div><p class="texto-chico"><span class="gris">Color</span><br><b id="hero-color-nombre"></b></p></div>
     <div class="hero-cta"><a class="btn btn-claro" data-visor target="_blank" rel="noopener">Más colores</a><button class="btn" id="hero-apartar"><svg><use href="#i-bolsa"/></svg><span></span></button></div>
   </div>
-</section>
+</section><div class="lienzo-viaje" aria-hidden="true"></div></div>
 
 <section class="declaracion marco">
   <p>Sal a la <img src="img/m1-verde-espalda.webp" alt="" style="--z:2.3;--y:58%" loading="lazy"> calle con una flor<br class="no-movil">
